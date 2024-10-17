@@ -14,6 +14,10 @@ public interface ICourseServices {
     Course updateCourse(Course course);
 
     Course retrieveCourse(Long numCourse);
+    
+    List<Course> findByTypeCourse(TypeCourse typeCourse);
+    
+    long countTotalCourses();
 
 
 }
