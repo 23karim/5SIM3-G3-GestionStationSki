@@ -1,22 +1,20 @@
 pipeline {
-    agent any // Utilise n’importe quel agent disponible
+    agent any
 
     stages {
         stage('Checkout') {
             steps {
                 // Récupérer le code du dépôt Git
-                'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
+                git url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git', credentialsId: 'GitHub-Credentials'
             }
         }
         stage('Build') {
             steps {
-                // Nettoyer les anciennes compilations
                 sh 'mvn clean'
             }
         }
         stage('Compile') {
             steps {
-                // Compiler le code source
                 sh 'mvn compile'
             }
         }
