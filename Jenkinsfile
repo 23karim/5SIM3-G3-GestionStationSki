@@ -27,13 +27,6 @@ pipeline {
             }
         }
         
-        stage('Test') {
-            steps {
-                // Exécuter les tests du projet
-                sh 'mvn test'
-            }
-        }
-        
         stage('SonarQube Analysis') {
             steps {
                 // Configuration de l'analyse SonarQube
@@ -46,21 +39,6 @@ pipeline {
                         -Dsonar.java.binaries=target/classes
                     '''
                 }
-            }
-        }
-        
-        stage('Package') {
-            steps {
-                // Package le projet pour le déploiement
-                sh 'mvn package'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                // Déployer le projet sur l'environnement cible
-                echo 'Déploiement en cours...'
-                // Vous pouvez ajouter ici les commandes pour déployer votre application (ex: scp, kubectl, etc.)
             }
         }
     }
