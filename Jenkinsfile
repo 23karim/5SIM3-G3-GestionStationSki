@@ -43,12 +43,7 @@ pipeline {
         stage('SonarQube Analysis') {
 
             steps {
-
-                withSonarQubeEnv('SonarQube') {
-
-                    sh 'mvn sonar:sonar -Dsonar.login=$SONARQUBE_TOKEN'
-
-                }
+            sh 'mvn sonar:sonar -Dsonar.login=admin -Dsonar.password=Sonarqube2024*'
 
             }
 
