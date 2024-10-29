@@ -1,11 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'jdk11'          // Utiliser JDK 11
-        maven 'maven3'       // Utiliser Maven 3
-    }
-    
     environment {
         SCANNER_HOME = tool 'SonarQubeScanner'  // Déclarer l'outil SonarQube Scanner
     }
