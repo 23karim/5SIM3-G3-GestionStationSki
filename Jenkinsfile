@@ -14,6 +14,21 @@ pipeline {
                 sh 'mvn clean'
             }
         }
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    // Configuration de l'analyse SonarQube
+                    def scannerHome = tool 'SonarQube Scanner' // Assurez-vous que SonarQube Scanner est configuré
+                    withSonarQubeEnv('SonarQube Server') { // Utilisez l'ID que vous avez configuré pour SonarQube
+                        sh "${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=my_project_key \
+                            -Dsonar.projectName='My Project' \
+                            -Dsonar.projectVersion='1.0' \
+                            -Dsonar.sources=src"
+                    }
+                }
+            }
+        }
         stage('Compile') {
             steps {
                 // Commande pour compiler le projet
