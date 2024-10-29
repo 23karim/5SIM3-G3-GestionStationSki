@@ -29,8 +29,8 @@ pipeline {
                 echo 'Exécution des tests unitaires et génération du rapport JaCoCo...'
                 // Exécution des tests unitaires avec JaCoCo
                 sh 'mvn test'
-                // Génération du rapport de couverture JaCoCo
-                sh 'mvn jacoco:report'
+                // Génération du rapport de couverture JaCoCo (si besoin)
+                // Note: La génération du rapport JaCoCo peut être intégrée directement dans le `mvn test` si le plugin est configuré dans pom.xml
             }
         }
         stage('SonarQube Analysis') {
