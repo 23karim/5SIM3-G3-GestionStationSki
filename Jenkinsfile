@@ -12,25 +12,19 @@ pipeline {
                 sh 'mvn clean'
             }
         }
-        stage('SonarQube Analysis') {
-            steps {
-                script {
-                    // Configuration de l'analyse SonarQube
-                    def scannerHome = tool 'sonar-scanner' // Assurez-vous que le nom correspond à votre installation de Sonar Scanner
-                    withSonarQubeEnv('SonarQubeToken') { // Utilisez l'ID configuré pour SonarQube
-                        sh "${scannerHome}/bin/sonar-scanner \
-                            -Dsonar.projectKey=GestionStationSki \
-                            -Dsonar.projectName='Gestion de la Station de Ski' \
-                            -Dsonar.projectVersion='1.0' \
-                            -Dsonar.sources=src"
-                    }
-                }
-            }
-        }
         stage('Compile') {
             steps {
                 sh 'mvn compile'
             }
+        }
+        stage('MVN SONARQUBE') {
+ 
+            steps {
+ 
+                sh 'mvn sonar:sonar -Dsonar.login=admin -Dsonar.password=Sonarqube2024*'
+ 
+            }
+ 
         }
     }
 
