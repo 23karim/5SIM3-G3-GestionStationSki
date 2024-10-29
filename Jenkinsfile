@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        SCANNER_HOME = tool 'SonarQubeScanner'  // Déclarer l'outil SonarQube Scanner
+        SCANNER_HOME = tool 'SonarQube'  // Déclarer l'outil SonarQube Scanner
     }
 
     stages {
