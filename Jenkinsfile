@@ -17,7 +17,7 @@ pipeline {
                 script {
                     // Configuration de l'analyse SonarQube
                     def scannerHome = tool 'sonar-scanner' // Assurez-vous que le nom correspond à votre installation de Sonar Scanner
-                    withSonarQubeEnv('tokenSonarQube') { // Utilisez l'ID configuré pour SonarQube
+                    withSonarQubeEnv('SonarQubeToken') { // Utilisez l'ID configuré pour SonarQube
                         sh "${scannerHome}/bin/sonar-scanner \
                             -Dsonar.projectKey=GestionStationSki \
                             -Dsonar.projectName='Gestion de la Station de Ski' \
