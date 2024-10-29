@@ -1,58 +1,41 @@
 pipeline {
     agent any
-
+ 
     environment {
         SCANNER_HOME = tool 'SonarQube'  // Déclarer l'outil SonarQube Scanner
     }
-
+ 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Récupérer le code du dépôt...'
+                // Récupérer le code du dépôt Git en spécifiant la branche
                 git branch: 'karimkekli', credentialsId: 'GitHub-Credentials', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
-
         stage('Build') {
             steps {
-                echo 'Nettoyage du projet...'
+                // Commande pour nettoyer le projet
                 sh 'mvn clean'
             }
         }
-
         stage('Compile') {
             steps {
-                echo 'Compilation du projet...'
+                // Commande pour compiler le projet
                 sh 'mvn compile'
             }
         }
-
-        stage('Artifact Construction') {
+        stage('Unit Tests and JaCoCo Coverage') {
             steps {
-                echo 'Construction de l\'artefact...'
-                sh 'mvn package -Dmaven.test.skip=true -P test-coverage'
+                echo 'Exécution des tests unitaires et génération du rapport JaCoCo...'
+                // Exécution des tests unitaires avec JaCoCo
+                sh 'mvn test'
+                // Génération du rapport de couverture JaCoCo
+                sh 'mvn jacoco:report'
             }
         }
-
-        stage('Unit Tests') {
-            steps {
-                echo 'Exécution des tests unitaires...'
-                // Exécution des tests avec JaCoCo pour la couverture de code
-                sh 'mvn org.jacoco:jacoco-maven-plugin:prepare-agent test'
-            }
-        }
-
-        stage('Preparing the Static Tests: JaCoCo') {
-            steps {
-                echo 'Préparation des tests statiques et de la couverture de code...'
-                // Génération du rapport de couverture JaCoCo sans modifier le `pom.xml`
-                sh 'mvn org.jacoco:jacoco-maven-plugin:report'
-            }
-        }
-
         stage('SonarQube Analysis') {
             steps {
-                echo 'Lancement de l\'analyse SonarQube...'
+                // Configuration de l'analyse SonarQube
                 withSonarQubeEnv('SonarQubeToken') {
                     sh '''
                         $SCANNER_HOME/bin/sonar-scanner \
@@ -66,7 +49,7 @@ pipeline {
             }
         }
     }
-
+ 
     post {
         always {
             echo 'Pipeline terminé, nettoyage...'
