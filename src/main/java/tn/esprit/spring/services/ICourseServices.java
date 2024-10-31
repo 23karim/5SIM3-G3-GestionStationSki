@@ -17,7 +17,6 @@ public interface ICourseServices {
     
     List<Course> findByTypeCourse(TypeCourse typeCourse);
     
-    long countTotalCourses();
-
+    long countCourses();
 
 }

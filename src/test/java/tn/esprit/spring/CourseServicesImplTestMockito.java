@@ -50,20 +50,6 @@ public class CourseServicesImplTestMockito {
         logger.info("testFindByTypeCourse passed!");
     }
 
-    @org.junit.jupiter.api.Test
-    void testCountTotalCourses() {
-        // Arrange
-        when(courseRepository.count()).thenReturn(5L);
-
-        // Act
-        logger.info("Executing testCountTotalCourses");
-        long totalCount = courseServices.countTotalCourses();
-
-        // Assert
-        assertEquals(5L, totalCount);
-        logger.info("testCountTotalCourses passed!");
-    }
-
     // Tests de comportement anormal pour findByTypeCourse
     @org.junit.jupiter.api.Test
     void testFindByTypeCourse_NullType() {
@@ -95,35 +81,38 @@ public class CourseServicesImplTestMockito {
         logger.info("testFindByTypeCourse_NoCoursesFound passed!");
     }
 
-    // Tests de comportement anormal pour countTotalCourses
+    // Test pour countCourses()
     @org.junit.jupiter.api.Test
-    void testCountTotalCourses_ErrorInCount() {
+    void testCountCourses() {
+        // Arrange
+        long expectedCount = 5;
+        when(courseRepository.count()).thenReturn(expectedCount);
+
+        // Act
+        logger.info("Executing testCountCourses");
+        long actualCount = courseServices.countCourses();
+
+        // Assert
+        assertEquals(expectedCount, actualCount, "The count of courses should match the expected count.");
+        logger.info("testCountCourses passed!");
+    }
+
+    // Test de comportement anormal pour countCourses() en cas d'exception
+    @org.junit.jupiter.api.Test
+    void testCountCourses_Exception() {
         // Arrange
         when(courseRepository.count()).thenThrow(new RuntimeException("Database error"));
 
         // Act
-        logger.info("Executing testCountTotalCourses_ErrorInCount");
+        logger.info("Executing testCountCourses_Exception");
+        
+        // Assert
         Exception exception = assertThrows(RuntimeException.class, () -> {
-            courseServices.countTotalCourses();
+            courseServices.countCourses();
         });
 
-        // Assert
         assertEquals("Database error", exception.getMessage());
-        logger.info("testCountTotalCourses_ErrorInCount passed!");
-    }
-
-    @org.junit.jupiter.api.Test
-    void testCountTotalCourses_NegativeCount() {
-        // Arrange
-        when(courseRepository.count()).thenReturn(-1L); // Simuler un comptage négatif
-
-        // Act
-        logger.info("Executing testCountTotalCourses_NegativeCount");
-        long totalCount = courseServices.countTotalCourses();
-
-        // Assert
-        assertTrue(totalCount < 0, "Expected negative count.");
-        logger.info("testCountTotalCourses_NegativeCount passed!");
+        logger.info("testCountCourses_Exception passed!");
     }
 }
 

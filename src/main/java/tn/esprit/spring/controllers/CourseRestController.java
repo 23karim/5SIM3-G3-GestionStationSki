@@ -56,11 +56,11 @@ public class CourseRestController {
         return courseServices.findByTypeCourse(typeCourse);
     }
 
-    @Operation(description = "Count Total Courses")
-    @GetMapping("/countTotal")
-    public long countTotalCourses() {
+    @Operation(description = "Count total Courses")
+    @GetMapping("/count")
+    public long countCourses() {
         logger.info("Request received to count total courses");
-        return courseServices.countTotalCourses();
+        return courseServices.countCourses();
     }
 }
 

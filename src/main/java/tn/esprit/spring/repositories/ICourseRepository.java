@@ -10,8 +10,8 @@ public interface ICourseRepository extends JpaRepository<Course, Long> {
     
     // Méthode pour trouver les cours par TypeCourse
     List<Course> findByTypeCourse(TypeCourse typeCourse);
+    long count();
 
-    // Méthode pour compter le nombre total de cours
-    long count(); // Utilisation de la méthode intégrée
+
 }
 

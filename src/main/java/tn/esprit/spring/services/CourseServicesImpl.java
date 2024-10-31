@@ -96,22 +96,13 @@ public class CourseServicesImpl implements ICourseServices {
             throw new RuntimeException("An error occurred while retrieving courses: " + e.getMessage(), e);
         }
     }
-
-    // Nouvelle méthode pour compter le nombre total de cours
-    @Override
-    public long countTotalCourses() {
+ @Override
+    public long countCourses() {
         logger.info("Counting total number of courses");
-        try {
-            long count = courseRepository.count();
-            if (count < 0) {
-                logger.error("Count returned negative: " + count);
-                throw new IllegalStateException("Count cannot be negative.");
-            }
-            return count;
-        } catch (Exception e) {
-            logger.error("Error occurred while counting courses: " + e.getMessage());
-            throw new RuntimeException("An error occurred while counting courses: " + e.getMessage(), e);
-        }
+        long count = courseRepository.count();
+        logger.debug("Total number of courses: " + count);
+        return count;
     }
+
 }
 
