@@ -1,5 +1,4 @@
 package tn.esprit.spring.services;
-
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.spring.entities.Course;
@@ -7,6 +6,7 @@ import tn.esprit.spring.entities.TypeCourse;
 import tn.esprit.spring.repositories.ICourseRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
 
@@ -25,25 +25,31 @@ public class CourseServicesImpl implements ICourseServices {
         return courses;
     }
 
-    @Override
-    public Course addCourse(Course course) {
-        logger.info("Adding a new course: " + course);
-        
-        // Validation des données d'entrée
-        if (course.getLevel() < 0 || course.getPrice() < 0) {
-            logger.error("Error while adding course: invalid level or price");
-            throw new RuntimeException("Invalid level or price");
-        }
-
-        try {
-            Course savedCourse = courseRepository.save(course);
-            logger.debug("Course added successfully: " + savedCourse);
-            return savedCourse;
-        } catch (Exception e) {
-            logger.error("Error while adding course", e);
-            throw new RuntimeException("Error while adding course", e);
-        }
+@Override
+public Course addCourse(Course course) {
+    logger.info("Adding a new course: " + course);
+    
+    // Vérification si le cours est null
+    if (course == null) {
+        logger.error("Error while adding course: course is null");
+        throw new RuntimeException("Course not found");
     }
+
+    // Validation des données d'entrée
+    if (course.getLevel() < 0 || course.getPrice() < 0) {
+        logger.error("Error while adding course: invalid level or price");
+        throw new DataIntegrityViolationException("Invalid level or price"); // Changer ici
+    }
+
+    try {
+        Course savedCourse = courseRepository.save(course);
+        logger.debug("Course added successfully: " + savedCourse);
+        return savedCourse;
+    } catch (Exception e) {
+        logger.error("Error while adding course", e);
+        throw new RuntimeException("Error while adding course", e);
+    }
+}
 
     @Override
     public Course updateCourse(Course course) {
