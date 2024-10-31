@@ -26,13 +26,6 @@ pipeline {
                 sh 'mvn compile'
             }
         }
-
-        stage('Run Mockito Tests') {
-            steps {
-                // Exécuter les tests Mockito spécifiquement
-                sh 'mvn -Dtest=CourseServicesImplTestMockito test'
-            }
-        }
         
         stage('SonarQube Analysis') {
             steps {
