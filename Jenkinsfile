@@ -2,48 +2,54 @@ pipeline {
     agent any
 
     environment {
-        SCANNER_HOME = tool 'SonarQube'  // Déclare l'outil SonarQube Scanner
-        NEXUS_URL = 'http://localhost:8081/repository/maven-releases/' // URL de votre Nexus
-        NEXUS_CREDENTIALS_ID = 'nexusCredentials' // ID des credentials pour Nexus
+        SCANNER_HOME = tool 'SonarQube'
+        NEXUS_URL = 'http://localhost:8081/repository/maven-releases/'
+        NEXUS_CREDENTIALS_ID = 'nexusCredentials'
     }
 
     stages {
         stage('Checkout') {
             steps {
-                // Récupérer le code du dépôt Git en spécifiant la branche
                 git branch: 'karimkekli', credentialsId: 'gitkarim', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
         stage('Build') {
             steps {
-                // Commande pour nettoyer le projet
                 sh 'mvn clean'
             }
         }
         stage('Compile') {
             steps {
-                // Commande pour compiler le projet
                 sh 'mvn compile'
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                // Exécuter les tests unitaires
                 sh 'mvn test'
             }
         }
 
         stage('Run Mockito Tests') {
             steps {
-                // Exécuter les tests Mockito spécifiquement
                 sh 'mvn -Dtest=CourseServicesImplTestMockito test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'mvn package'
+            }
+        }
+
+        stage('List Files') {
+            steps {
+                sh 'ls -l target/'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                // Configuration de l'analyse SonarQube
                 withSonarQubeEnv('SonarQubeToken') {
                     sh '''
                         $SCANNER_HOME/bin/sonar-scanner \
@@ -59,7 +65,6 @@ pipeline {
         stage('Deploy to Nexus') {
             steps {
                 script {
-                    // Déployer l'artefact vers Nexus
                     sh '''
                         mvn deploy:deploy-file \
                         -DgroupId=tn.esprit.spring \
