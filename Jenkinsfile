@@ -61,7 +61,7 @@ pipeline {
         stage('Nexus') {
             steps {
                 echo 'Deploy to nexus';   
-		sh 'mvn deploy -DaltDeploymentRepository=deploymentRepo::default::http://localhost:8081/repository/maven-releases/'
+		sh 'mvn deploy -DaltDeploymentRepository=deploymentRepo::default::http://localhost:8081/repository/Station/'
   
                 
             }

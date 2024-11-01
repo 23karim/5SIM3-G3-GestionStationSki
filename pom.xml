@@ -84,12 +84,12 @@
         <repository>
             <id>deploymentRepo</id>
             <name>Nexus Repository</name>
-            <url>http://localhost:8081/repository/maven-releases/</url>
+            <url>http://localhost:8081/repository/Station/</url>
         </repository>
         <snapshotRepository>
             <id>snapshotRepo</id>
             <name>Nexus Snapshot Repository</name>
-            <url>http://localhost:8081/repository/maven-snapshots/</url>
+            <url>http://localhost:8081/repository/Station/</url>
         </snapshotRepository>
     </distributionManagement>
 </project>
