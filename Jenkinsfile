@@ -58,11 +58,23 @@ pipeline {
                 sh 'mvn package'
             }
         }
-        stage('ArtifactArk') {
+        stage('Nexus') {
             steps {
                 echo 'Deploy to nexus';   
                 sh 'mvn deploy -DskipTests'  
                 
+            }
+        }
+        stage('DockerImage') {
+            steps {
+                echo 'creation image docker hub ';   
+                sh 'sudo docker build -t karimkekli/karimkekligestionStation:1.0.0.'   
+            }
+        }
+        stage('DockerHUB') {
+            steps {
+                echo 'creation image docker hub ';   
+                sh 'sudo docker push karimkekli/karimkekligestionStation:1.0.0'   
             }
         }
     }
