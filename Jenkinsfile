@@ -1,24 +1,19 @@
 pipeline {
     agent any
- 
+
     environment {
         SCANNER_HOME = tool 'SonarQube'
     }
- 
+
     stages {
         stage('Checkout') {
             steps {
                 git branch: 'karimkekli', credentialsId: 'GitHub-Credentials', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
-        stage('Build') {
+        stage('Build and Package') {
             steps {
-                sh 'mvn clean'
-            }
-        }
-        stage('Compile') {
-            steps {
-                sh 'mvn compile'
+                sh 'mvn clean package'
             }
         }
         stage('Run Unit Tests') {
@@ -44,11 +39,6 @@ pipeline {
                 }
             }
         }
-        stage('Package') {
-            steps {
-                sh 'mvn package'
-            }
-        }
         stage('Nexus') {
             steps {
                 echo 'Deploy to Nexus';   
@@ -71,7 +61,7 @@ pipeline {
             }
         }
     }
- 
+
     post {
         always {
             echo 'Pipeline terminé, nettoyage...'
