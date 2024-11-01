@@ -12,12 +12,14 @@ pipeline {
                 git branch: 'karimkekli', credentialsId: 'GitHub-Credentials', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
+        
         stage('Build') {
             steps {
                 // Commande pour nettoyer le projet
                 sh 'mvn clean'
             }
         }
+        
         stage('Compile') {
             steps {
                 // Commande pour compiler le projet
@@ -42,33 +44,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 // Configuration de l'analyse SonarQube
-                withSonarQubeEnv('SonarQubeToken') {
-                    sh '''
-                        $SCANNER_HOME/bin/sonar-scanner \
-                        -Dsonar.projectKey=sonar-qube-analysi \
-                        -Dsonar.projectName=sonar-qube-analysi \
-                        -Dsonar.sources=src \
-                        -Dsonar.java.binaries=target/classes
-                    '''
-                }
-            }
-        }
-
-        stage('Deploy to Nexus') {
-            steps {
-                // Déploiement sur Nexus
-                withCredentials([usernamePassword(credentialsId: 'nexusCredentials', passwordVariable: 'Sonarqube2024*', usernameVariable: 'admin')]) {
-                    sh '''
-                        mvn deploy:deploy-file \
-                        -DgroupId=com.yourgroup \
-                        -DartifactId=your-artifact \
-                        -Dversion=1.0.0 \
-                        -Dpackaging=jar \
-                        -Dfile=target/your-artifact-1.0.0.jar \
-                        -DrepositoryId=GestionStationSki-releases \
-                        -Durl=http://your-nexus-repo-url/repository/releases
-                    '''
-                }
+@@ -49,7 +53,7 @@ pipeline {
             }
         }
     }
@@ -76,19 +52,19 @@ pipeline {
     post {
         always {
             echo 'Pipeline terminé, nettoyage...'
-        }
-        success {
+@@ -58,14 +62,13 @@ pipeline {
             echo 'Pipeline exécuté avec succès !'
             mail to: 'karim.kekli2000@gmail.com',
                  subject: "Build Success: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Le build a été exécuté avec succès !\n\nConsultez le [job ici](${env.JOB_URL})"
+                 body: "Le build a ete execute avec succes !\n\nConsultez le [job ici](${env.JOB_URL})"
         }
         failure {
             echo 'Échec du pipeline.'
             mail to: 'karim.kekli2000@gmail.com',
                  subject: "Build Failed: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Le build a échoué.\n\nConsultez le [job ici](${env.JOB_URL})"
+                 body: "Le build a echoue.\n\nConsultez le [job ici](${env.JOB_URL})"
         }
     }
 }
-
