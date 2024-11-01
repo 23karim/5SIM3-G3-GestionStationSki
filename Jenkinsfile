@@ -57,7 +57,7 @@ pipeline {
         stage('Deploy to Nexus') {
             steps {
                 // Déploiement sur Nexus
-                withCredentials([usernamePassword(credentialsId: 'nexusCredential', passwordVariable: 'Sonarqube2024*', usernameVariable: 'admin')]) {
+                withCredentials([usernamePassword(credentialsId: 'nexusCredentials', passwordVariable: 'Sonarqube2024*', usernameVariable: 'admin')]) {
                     sh '''
                         mvn deploy:deploy-file \
                         -DgroupId=com.yourgroup \
