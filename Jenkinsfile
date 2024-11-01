@@ -12,14 +12,12 @@ pipeline {
                 git branch: 'karimkekli', credentialsId: 'GitHub-Credentials', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
-        
         stage('Build') {
             steps {
                 // Commande pour nettoyer le projet
                 sh 'mvn clean'
             }
         }
-        
         stage('Compile') {
             steps {
                 // Commande pour compiler le projet
@@ -40,11 +38,18 @@ pipeline {
                 sh 'mvn -Dtest=CourseServicesImplTestMockito test'
             }
         }
-        
         stage('SonarQube Analysis') {
             steps {
                 // Configuration de l'analyse SonarQube
-@@ -49,7 +53,7 @@ pipeline {
+                withSonarQubeEnv('SonarQubeToken') {
+                    sh '''
+                        $SCANNER_HOME/bin/sonar-scanner \
+                        -Dsonar.projectKey=sonar-qube-analysi \
+                        -Dsonar.projectName=sonar-qube-analysi \
+                        -Dsonar.sources=src \
+                        -Dsonar.java.binaries=target/classes
+                    '''
+                }
             }
         }
     }
@@ -52,18 +57,17 @@ pipeline {
     post {
         always {
             echo 'Pipeline terminé, nettoyage...'
-@@ -58,14 +62,13 @@ pipeline {
+        }
+        success {
             echo 'Pipeline exécuté avec succès !'
             mail to: 'karim.kekli2000@gmail.com',
                  subject: "Build Success: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                 body: "Le build a été exécuté avec succès !\n\nConsultez le [job ici](${env.JOB_URL})"
                  body: "Le build a ete execute avec succes !\n\nConsultez le [job ici](${env.JOB_URL})"
         }
         failure {
             echo 'Échec du pipeline.'
             mail to: 'karim.kekli2000@gmail.com',
                  subject: "Build Failed: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                 body: "Le build a échoué.\n\nConsultez le [job ici](${env.JOB_URL})"
                  body: "Le build a echoue.\n\nConsultez le [job ici](${env.JOB_URL})"
         }
     }
