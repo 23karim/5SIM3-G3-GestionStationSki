@@ -44,8 +44,8 @@ pipeline {
                 withSonarQubeEnv('SonarQubeToken') {
                     sh '''
                         $SCANNER_HOME/bin/sonar-scanner \
-                        -Dsonar.projectKey=sonar-qube-analysi \
-                        -Dsonar.projectName=sonar-qube-analysi \
+                        -Dsonar.projectKey=sonar-qube-analysi_karim \
+                        -Dsonar.projectName=sonar-qube-analysi_karim \
                         -Dsonar.sources=src \
                         -Dsonar.java.binaries=target/classes
                     '''
