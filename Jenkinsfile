@@ -3,6 +3,7 @@ pipeline {
  
     environment {
         SCANNER_HOME = tool 'SonarQube'  // Déclarer l'outil SonarQube Scanner
+        DOCKERHUB_CREDENTIALS = credentials('dockerhebb') // Ajouter les identifiants Docker Hub
     }
  
     stages {
@@ -14,33 +15,26 @@ pipeline {
         }
         stage('Build') {
             steps {
-                // Commande pour nettoyer le projet
                 sh 'mvn clean'
             }
         }
         stage('Compile') {
             steps {
-                // Commande pour compiler le projet
                 sh 'mvn compile'
             }
         }
- 
         stage('Run Unit Tests') {
             steps {
-                // Exécuter les tests unitaires
                 sh 'mvn test'
             }
         }
- 
         stage('Run Mockito Tests') {
             steps {
-                // Exécuter les tests Mockito spécifiquement
                 sh 'mvn -Dtest=CourseServicesImplTestMockito test'
             }
         }
         stage('SonarQube Analysis') {
             steps {
-                // Configuration de l'analyse SonarQube
                 withSonarQubeEnv('SonarQubeToken') {
                     sh '''
                         $SCANNER_HOME/bin/sonar-scanner \
@@ -52,18 +46,31 @@ pipeline {
                 }
             }
         }
-        stage('package') {
+        stage('Package') {
             steps {
-               
                 sh 'mvn package'
             }
         }
         stage('Nexus') {
             steps {
-                echo 'Deploy to nexus';   
-		sh 'mvn deploy -DaltDeploymentRepository=deploymentRepo::default::http://localhost:8081/repository/Station/'
-  
-                
+                echo 'Deploy to Nexus'
+                sh 'mvn deploy -DaltDeploymentRepository=deploymentRepo::default::http://localhost:8081/repository/Station/'
+            }
+        }
+        stage('Docker Build and Push') {
+            steps {
+                script {
+                    def dockerImage = "karimkekli/karimkekli-gestion-station-ski:latest" // Nom de l'image Docker
+                    echo 'Building Docker image...'
+                    
+                    // Construire l'image Docker
+                    sh "docker build -t ${dockerImage} ."
+                    
+                    echo 'Pushing Docker image to Docker Hub...'
+                    docker.withRegistry('https://index.docker.io/v1/', 'DOCKERHUB_CREDENTIALS') {
+                        sh "docker push ${dockerImage}"
+                    }
+                }
             }
         }
     }
@@ -86,3 +93,4 @@ pipeline {
         }
     }
 }
+
