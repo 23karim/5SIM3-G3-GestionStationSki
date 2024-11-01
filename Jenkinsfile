@@ -9,7 +9,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 // Récupérer le code du dépôt Git en spécifiant la branche
-                git branch: 'karimkekli', credentialsId: 'GitHub-Credentials', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
+                git branch: 'karimkekli', credentialsId: 'Gitgub_karimm', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
         stage('Build') {
