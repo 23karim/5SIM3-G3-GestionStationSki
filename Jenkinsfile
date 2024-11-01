@@ -2,7 +2,7 @@ pipeline {
     agent any
  
     environment {
-        SCANNER_HOME = tool 'SonarQube'  // Déclarer l'outil SonarQube Scanner
+        SCANNER_HOME = tool 'SonarQube'
     }
  
     stages {
@@ -55,11 +55,16 @@ pipeline {
                 sh 'mvn deploy -DaltDeploymentRepository=deploymentRepo::default::http://localhost:8081/repository/Station/'
             }
         }
+        stage('Check Docker') {
+            steps {
+                sh 'docker --version'
+            }
+        }
         stage('Build Docker Image') {
             steps {
                 script {
                     docker.withRegistry('https://index.docker.io/v1/', 'dockerhubb') {
-                        sh 'docker build -t karimkekli-gestion-station-ski .'
+                        sh 'docker build -t karimkekli-gestion-station-ski -f Dockerfile .'
                         sh 'docker push karimkekli-gestion-station-ski'
                     }
                 }
