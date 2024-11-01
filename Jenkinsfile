@@ -54,8 +54,8 @@ pipeline {
             steps {
                 script {
                     docker.withRegistry('https://index.docker.io/v1/', 'dockerhubb') {
-                        sh 'docker build -t karimkekli-gestion-station-ski -f Dockerfile .'
-                        sh 'docker push karimkekli-gestion-station-ski'
+                        sh 'docker build -t karimkekli/gestion-station-ski -f Dockerfile .'
+                        sh 'docker push karimkekli/gestion-station-ski'
                     }
                 }
             }
