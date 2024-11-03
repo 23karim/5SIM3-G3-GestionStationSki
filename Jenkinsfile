@@ -79,7 +79,7 @@ pipeline {
                     env.DB_URL = 'jdbc:mysql://db:3306/stationSki?createDatabaseIfNotExist=true'
                     env.DB_USERNAME = 'root'
                     env.DB_PASSWORD = 'karim2000'
-                    sh 'docker-compose up -d' // lance les services en arrière-plan
+                    sh 'docker compose up -d' // lance les services en arrière-plan
                 }
             }
         }
