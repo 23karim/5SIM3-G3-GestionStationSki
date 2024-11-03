@@ -78,10 +78,6 @@ pipeline {
     }
 
     post {
-        always {
-            echo 'Pipeline terminé, nettoyage...'
-            sh 'docker-compose down' // Stoppe et supprime les services Docker après exécution
-        }
         success {
             echo 'Pipeline exécuté avec succès !'
             mail to: 'karim.kekli2000@gmail.com',
