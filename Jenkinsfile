@@ -69,11 +69,18 @@ pipeline {
             }
         }
         
+        stage('Run Docker Compose') {
+            steps {
+                echo 'Starting Docker Compose services...'
+                sh 'docker-compose up -d' // lance les services en arrière-plan
+            }
+        }
     }
 
     post {
         always {
             echo 'Pipeline terminé, nettoyage...'
+            sh 'docker-compose down' // Stoppe et supprime les services Docker après exécution
         }
         success {
             echo 'Pipeline exécuté avec succès !'
