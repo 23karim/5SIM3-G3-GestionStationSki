@@ -72,7 +72,7 @@ pipeline {
         stage('Run Docker Compose') {
             steps {
                 echo 'Starting Docker Compose services...'
-                sh 'docker-compose up -d' // lance les services en arrière-plan
+                sh 'docker compose up -d' // lance les services en arrière-plan
             }
         }
     }
