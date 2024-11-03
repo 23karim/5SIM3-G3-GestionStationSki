@@ -11,21 +11,25 @@ pipeline {
                 git branch: 'karimkekli', credentialsId: 'GitHub-Credentials', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
+        
         stage('Build and Package') {
             steps {
                 sh 'mvn clean package'
             }
         }
+        
         stage('Run Unit Tests') {
             steps {
                 sh 'mvn test'
             }
         }
+        
         stage('Run Mockito Tests') {
             steps {
                 sh 'mvn -Dtest=CourseServicesImplTestMockito test'
             }
         }
+        
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQubeToken') {
@@ -39,27 +43,32 @@ pipeline {
                 }
             }
         }
+        
         stage('Nexus') {
             steps {
-                echo 'Deploy to Nexus';   
+                echo 'Deploy to Nexus'
                 sh 'mvn deploy -DaltDeploymentRepository=deploymentRepo::default::http://localhost:8081/repository/Station/'
             }
         }
+        
         stage('Check Docker') {
             steps {
                 sh 'docker --version'
             }
         }
+        
         stage('Build Docker Image') {
             steps {
                 script {
                     docker.withRegistry('https://index.docker.io/v1/', 'dockerhubb') {
-                        sh 'docker build -t karimkekli/gestion-station-ski -f Dockerfile .'
-                        sh 'docker push karimkekli/gestion-station-ski'
+                        sh 'docker rmi -f karimkekli/gestion-station-ski || true' // Supprime l'image existante si elle est présente
+                        sh 'docker build -t karimkekli/gestion-station-ski -f Dockerfile .' // Recrée l'image Docker
+                        sh 'docker push karimkekli/gestion-station-ski' // Pousse l'image vers Docker Hub
                     }
                 }
             }
         }
+        
     }
 
     post {
