@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'karimkekli', credentialsId: 'gitjenkinsdocker', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
+                git branch: 'karimkekli', credentialsId: 'gitjenkinss', url: 'https://github.com/5SIM3-G3-GestionStationSki/5SIM3-G3-GestionStationSki.git'
             }
         }
         
@@ -35,8 +35,8 @@ pipeline {
                 withSonarQubeEnv('SonarQubeToken') {
                     sh '''
                         $SCANNER_HOME/bin/sonar-scanner \
-                        -Dsonar.projectKey=sonar-qube-analysi \
-                        -Dsonar.projectName=sonar-qube-analysi \
+                        -Dsonar.projectKey=sonar-qube-analysi-kk \
+                        -Dsonar.projectName=sonar-qube-analysi-kk \
                         -Dsonar.sources=src \
                         -Dsonar.java.binaries=target/classes
                     '''
@@ -60,7 +60,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    docker.withRegistry('https://index.docker.io/v1/', 'dockerhubb') {
+                    docker.withRegistry('https://index.docker.io/v1/', 'dockerhuub') {
                         sh 'docker rmi -f karimkekli/gestion-station-ski || true' // Supprime l'image existante si elle est présente
                         sh 'docker build -t karimkekli/gestion-station-ski -f Dockerfile .' // Recrée l'image Docker
                         sh 'docker push karimkekli/gestion-station-ski' // Pousse l'image vers Docker Hub
