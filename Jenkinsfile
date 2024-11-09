@@ -30,8 +30,9 @@ pipeline {
             }
         }
         
-        stage('SonarQube Analysis') {
+        stage('SonarQube Analysis + Jacoco') {
             steps {
+             sh 'mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent install'
                 withSonarQubeEnv('SonarQubeToken') {
                     sh '''
                         $SCANNER_HOME/bin/sonar-scanner \
@@ -74,6 +75,29 @@ pipeline {
                 echo 'Starting Docker Compose services...'
                 sh 'docker compose up -d' // lance les services en arrière-plan
             }
+        }
+        stage('Prometheus') {
+
+            steps {
+
+
+
+                sh 'docker start  prometheus'
+
+            }
+
+        }
+
+        stage('Grafana') {
+
+            steps {
+
+
+
+                sh 'docker start  grafana'
+
+            }
+
         }
     }
 
