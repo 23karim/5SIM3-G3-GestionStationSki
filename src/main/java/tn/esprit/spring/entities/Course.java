@@ -30,7 +30,6 @@ public class Course implements Serializable {
 	Support support;
 	Float price;
 	int timeSlot;
-
 	@JsonIgnore
 	@OneToMany(mappedBy= "course")
 	Set<Registration> registrations;
